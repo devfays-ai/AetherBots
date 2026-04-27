@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — AetherBots</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{--aether-void:#04040f;--aether-glass:rgba(120,80,255,0.08);--aether-border:rgba(140,100,255,0.18);}
+    body{background:var(--aether-void);font-family:'DM Sans',sans-serif;color:#e2e8f0;min-height:100vh;display:flex;align-items:center;justify-content:center;}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(79,70,229,0.2) 0%,transparent 60%);pointer-events:none;}
+    .glass-card{background:rgba(12,8,35,0.9);backdrop-filter:blur(20px);border:1px solid var(--aether-border);}
+    .font-display{font-family:'Orbitron',monospace;}
+    .glow-text{text-shadow:0 0 20px rgba(124,58,237,0.8);}
+    .btn-primary{background:linear-gradient(135deg,#7c3aed,#4f46e5);transition:all 0.25s;box-shadow:0 0 20px rgba(124,58,237,0.3);}
+    .btn-primary:hover{box-shadow:0 0 35px rgba(124,58,237,0.6);}
+    .input-field{background:rgba(8,8,32,0.8);border:1px solid var(--aether-border);color:#e2e8f0;border-radius:0.75rem;padding:0.75rem 1rem;width:100%;outline:none;transition:border-color 0.2s,box-shadow 0.2s;}
+    .input-field:focus{border-color:rgba(124,58,237,0.6);box-shadow:0 0 0 3px rgba(124,58,237,0.15);}
+    .input-field::placeholder{color:#475569;}
+  </style>
+</head>
+<body>
+<div class="relative z-10 w-full max-w-md px-6">
+  <div class="text-center mb-8">
+    <a href="/" class="font-display text-2xl font-bold glow-text text-violet-300 tracking-widest">✦ AETHERBOTS</a>
+    <p class="text-slate-500 text-sm mt-2">Enter your coordinates to proceed.</p>
+  </div>
+
+  <% if (error === 'unauthorized') { %>
+    <div class="glass-card rounded-xl p-4 mb-5 text-red-400 text-sm" style="border-color:rgba(220,38,38,0.3)">
+      ⚠ You do not have access to that area.
+    </div>
+  <% } else if (error) { %>
+    <div class="glass-card rounded-xl p-4 mb-5 text-red-400 text-sm" style="border-color:rgba(220,38,38,0.3)">
+      ⚠ <%= error %>
+    </div>
+  <% } %>
+
+  <div class="glass-card rounded-2xl p-8">
+    <p class="font-display text-xs text-violet-400 tracking-widest mb-6 text-center">IDENTIFICATION PROTOCOL</p>
+    <form action="/login" method="POST" class="space-y-5">
+      <div>
+        <label class="block font-display text-xs text-slate-500 tracking-widest mb-2">DISCORD USER ID</label>
+        <input name="userId" type="text" class="input-field" placeholder="e.g. 123456789012345678" required pattern="\d{17,20}"/>
+      </div>
+      <div>
+        <label class="block font-display text-xs text-slate-500 tracking-widest mb-2">DISPLAY TAG (optional)</label>
+        <input name="tag" type="text" class="input-field" placeholder="e.g. username"/>
+      </div>
+      <button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-display text-xs tracking-widest">
+        ✦ AUTHENTICATE
+      </button>
+    </form>
+    <p class="text-slate-700 text-xs text-center mt-4">
+      For production, replace with Discord OAuth2.
+    </p>
+  </div>
+  <div class="text-center mt-6">
+    <a href="/" class="text-slate-600 hover:text-violet-400 text-sm transition-colors">← Return Home</a>
+  </div>
+</div>
+</body>
+</html>

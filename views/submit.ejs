@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Submit Bot — AetherBots</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { --aether-void:#04040f; --aether-glass:rgba(120,80,255,0.08); --aether-border:rgba(140,100,255,0.18); --aether-violet:#7c3aed; --aether-glow:rgba(124,58,237,0.4); }
+    body { background:var(--aether-void); font-family:'DM Sans',sans-serif; color:#e2e8f0; min-height:100vh; }
+    body::before { content:''; position:fixed; inset:0; z-index:0; background: radial-gradient(ellipse 80% 60% at 10% 0%,rgba(79,70,229,0.15) 0%,transparent 60%), radial-gradient(ellipse 60% 50% at 90% 100%,rgba(6,182,212,0.10) 0%,transparent 60%); pointer-events:none; }
+    .glass { background:var(--aether-glass); backdrop-filter:blur(16px); border:1px solid var(--aether-border); }
+    .glass-card { background:rgba(12,8,35,0.8); backdrop-filter:blur(20px); border:1px solid var(--aether-border); }
+    .font-display { font-family:'Orbitron',monospace; }
+    .glow-text { text-shadow:0 0 20px rgba(124,58,237,0.8); }
+    .btn-primary { background:linear-gradient(135deg,#7c3aed,#4f46e5); border:1px solid rgba(124,58,237,0.5); transition:all 0.25s; box-shadow:0 0 20px rgba(124,58,237,0.3); }
+    .btn-primary:hover { box-shadow:0 0 35px rgba(124,58,237,0.6); }
+    .input-field { background:rgba(8,8,32,0.8); border:1px solid var(--aether-border); color:#e2e8f0; border-radius:0.75rem; padding:0.75rem 1rem; width:100%; outline:none; transition:border-color 0.2s,box-shadow 0.2s; }
+    .input-field:focus { border-color:rgba(124,58,237,0.6); box-shadow:0 0 0 3px rgba(124,58,237,0.15); }
+    .input-field::placeholder { color:#475569; }
+    .nav-link { transition:color 0.2s; } .nav-link:hover { color:#c4b5fd; }
+  </style>
+</head>
+<body>
+<nav class="glass relative z-50 sticky top-0">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="font-display text-xl font-bold glow-text text-violet-300 tracking-widest">✦ AETHERBOTS</a>
+    <div class="flex items-center gap-6 text-sm text-slate-400">
+      <a href="/" class="nav-link">Home</a>
+      <a href="/submit" class="nav-link text-violet-300">Submit Bot</a>
+      <% if (user && user.userId) { %>
+        <a href="/logout" class="nav-link text-red-400 text-xs">Logout</a>
+      <% } else { %>
+        <a href="/login" class="text-white px-4 py-1.5 rounded-full text-xs font-medium" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)">Login</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<main class="relative z-10 max-w-2xl mx-auto px-6 py-20">
+  <div class="text-center mb-10">
+    <p class="text-4xl mb-3">🛸</p>
+    <h1 class="font-display text-3xl font-bold glow-text text-white">Submit Your Bot</h1>
+    <p class="text-slate-500 mt-2">Launch your creation into the AetherBots cosmos.</p>
+  </div>
+
+  <% if (error) { %>
+    <div class="glass-card rounded-xl p-4 mb-6 border-red-500/30 text-red-400 text-sm flex gap-2 items-center">
+      <span>⚠</span> <%= error %>
+    </div>
+  <% } %>
+  <% if (success) { %>
+    <div class="glass-card rounded-xl p-4 mb-6 border-green-500/30 text-green-400 text-sm flex gap-2 items-center" style="border-color:rgba(16,185,129,0.3)">
+      <span>✅</span> <%= success %>
+    </div>
+  <% } %>
+
+  <div class="glass-card rounded-2xl p-8">
+    <form action="/submit" method="POST" class="space-y-6">
+      <div>
+        <label class="block font-display text-xs text-violet-400 tracking-widest mb-2">BOT ID *</label>
+        <input name="botId" type="text" class="input-field" placeholder="e.g. 123456789012345678" required pattern="\d{17,20}"/>
+        <p class="text-slate-600 text-xs mt-1">Your bot's Discord Application/User ID.</p>
+      </div>
+      <div>
+        <label class="block font-display text-xs text-violet-400 tracking-widest mb-2">PREFIX *</label>
+        <input name="prefix" type="text" class="input-field" placeholder="e.g. ! or / or >" maxlength="10" required/>
+      </div>
+      <div>
+        <label class="block font-display text-xs text-violet-400 tracking-widest mb-2">DESCRIPTION *</label>
+        <textarea name="description" class="input-field h-32 resize-none" placeholder="Describe your bot's features, purpose, and what makes it unique..." maxlength="1000" required></textarea>
+      </div>
+      <div>
+        <label class="block font-display text-xs text-violet-400 tracking-widest mb-2">OWNER DISCORD ID *</label>
+        <input name="ownerId" type="text" class="input-field" placeholder="Your Discord User ID" required pattern="\d{17,20}"/>
+      </div>
+      <div>
+        <label class="block font-display text-xs text-violet-400 tracking-widest mb-2">OWNER TAG</label>
+        <input name="ownerTag" type="text" class="input-field" placeholder="e.g. username or User#1234"/>
+      </div>
+      <button type="submit" class="btn-primary w-full py-3 rounded-xl text-white font-display text-sm tracking-widest">
+        ✦ LAUNCH INTO THE COSMOS
+      </button>
+    </form>
+  </div>
+</main>
+</body>
+</html>

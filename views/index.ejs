@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AetherBots — Discord Bot List</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --aether-void: #04040f;
+      --aether-deep: #080820;
+      --aether-nebula: #120a2e;
+      --aether-glass: rgba(120,80,255,0.08);
+      --aether-border: rgba(140,100,255,0.18);
+      --aether-violet: #7c3aed;
+      --aether-indigo: #4f46e5;
+      --aether-cyan: #06b6d4;
+      --aether-glow: rgba(124,58,237,0.4);
+    }
+    * { box-sizing: border-box; }
+    body {
+      background: var(--aether-void);
+      font-family: 'DM Sans', sans-serif;
+      color: #e2e8f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 10% 0%, rgba(79,70,229,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 90% 100%, rgba(6,182,212,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 40% at 50% 50%, rgba(124,58,237,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .stars {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.6) 0%, transparent 100%),
+        radial-gradient(1px 1px at 80% 10%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 50% 80%, rgba(255,255,255,0.5) 0%, transparent 100%),
+        radial-gradient(1px 1px at 70% 60%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 35% 55%, rgba(255,255,255,0.4) 0%, transparent 100%),
+        radial-gradient(1px 1px at 90% 40%, rgba(255,255,255,0.35) 0%, transparent 100%),
+        radial-gradient(1px 1px at 15% 70%, rgba(255,255,255,0.3) 0%, transparent 100%),
+        radial-gradient(1px 1px at 60% 25%, rgba(255,255,255,0.45) 0%, transparent 100%);
+    }
+    .glass {
+      background: var(--aether-glass);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border: 1px solid var(--aether-border);
+    }
+    .glass-card {
+      background: rgba(12,8,35,0.7);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--aether-border);
+      transition: all 0.3s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(124,58,237,0.5);
+      box-shadow: 0 0 30px var(--aether-glow), inset 0 0 20px rgba(124,58,237,0.05);
+      transform: translateY(-4px);
+    }
+    .font-display { font-family: 'Orbitron', monospace; }
+    .glow-text {
+      text-shadow: 0 0 20px rgba(124,58,237,0.8), 0 0 40px rgba(79,70,229,0.4);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--aether-violet), var(--aether-indigo));
+      border: 1px solid rgba(124,58,237,0.5);
+      transition: all 0.25s ease;
+      box-shadow: 0 0 20px rgba(124,58,237,0.3);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 35px rgba(124,58,237,0.6);
+      transform: translateY(-1px);
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px #10b981;
+      animation: pulse-dot 2s infinite;
+    }
+    @keyframes pulse-dot {
+      0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+    }
+    .nav-link { transition: color 0.2s; }
+    .nav-link:hover { color: #c4b5fd; }
+    .tag {
+      font-size: 0.7rem; letter-spacing: 0.08em;
+      background: rgba(124,58,237,0.15);
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 999px;
+      padding: 2px 10px;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .float { animation: float 6s ease-in-out infinite; }
+  </style>
+</head>
+<body>
+<div class="stars"></div>
+
+<!-- ── NAV ──────────────────────────────────────────────────────────── -->
+<nav class="glass relative z-50 sticky top-0">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="font-display text-xl font-bold glow-text text-violet-300 tracking-widest">
+      ✦ AETHERBOTS
+    </a>
+    <div class="flex items-center gap-6 text-sm text-slate-400">
+      <a href="/" class="nav-link text-violet-300">Home</a>
+      <a href="/submit" class="nav-link">Submit Bot</a>
+      <% if (isAdmin) { %>
+        <a href="/admin" class="nav-link text-cyan-400">Admin</a>
+      <% } %>
+      <% if (user && user.userId) { %>
+        <span class="text-slate-500 text-xs"><%= user.tag || user.userId %></span>
+        <a href="/logout" class="nav-link text-red-400 text-xs">Logout</a>
+      <% } else { %>
+        <a href="/login" class="btn-primary text-white px-4 py-1.5 rounded-full text-xs font-medium">Login</a>
+      <% } %>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────────────────────────── -->
+<section class="relative z-10 text-center py-20 px-6">
+  <div class="inline-block float mb-4">
+    <span class="text-5xl">🌌</span>
+  </div>
+  <h1 class="font-display text-4xl md:text-6xl font-extrabold glow-text text-white mb-4 tracking-tight">
+    Discover Bots<br/><span class="text-violet-400">Beyond the Void</span>
+  </h1>
+  <p class="text-slate-400 text-lg max-w-xl mx-auto mb-8">
+    A curated list of Discord bots from across the cosmos. Find tools that transcend the ordinary.
+  </p>
+  <a href="/submit" class="btn-primary inline-block text-white px-8 py-3 rounded-full font-medium tracking-wide">
+    ✦ Submit Your Bot
+  </a>
+</section>
+
+<!-- ── BOT GRID ────────────────────────────────────────────────────── -->
+<main class="relative z-10 max-w-6xl mx-auto px-6 pb-24">
+  <div class="flex items-center gap-3 mb-8">
+    <div class="status-dot"></div>
+    <span class="font-display text-xs text-slate-400 tracking-widest uppercase">
+      <%= bots.length %> Approved Bots
+    </span>
+  </div>
+
+  <% if (bots.length === 0) { %>
+    <div class="glass-card rounded-2xl p-16 text-center">
+      <p class="text-5xl mb-4">🌑</p>
+      <p class="text-slate-500 font-display text-sm tracking-widest">THE VOID IS EMPTY</p>
+      <p class="text-slate-600 text-sm mt-2">Be the first to submit a bot to the list.</p>
+    </div>
+  <% } else { %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <% bots.forEach(bot => { %>
+        <a href="/bot/<%= bot.botId %>" class="glass-card rounded-2xl p-6 block group">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h2 class="font-display text-sm font-semibold text-violet-300 group-hover:text-violet-200 transition-colors">
+                <%= bot.botId %>
+              </h2>
+              <span class="tag text-violet-400 mt-1 inline-block"><%= bot.prefix %></span>
+            </div>
+            <div class="status-dot mt-1"></div>
+          </div>
+          <p class="text-slate-400 text-sm leading-relaxed line-clamp-3 mb-4">
+            <%= bot.description %>
+          </p>
+          <div class="flex items-center gap-4 text-xs text-slate-600">
+            <span>🏰 <%= bot.guildCount.toLocaleString() %> servers</span>
+            <span>👤 <%= bot.userCount.toLocaleString() %> users</span>
+            <span>⭐ <%= bot.votes %> votes</span>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer class="relative z-10 glass text-center py-6 text-slate-600 text-xs font-display tracking-widest">
+  ✦ AETHERBOTS — BUILT AMONG THE STARS ✦
+</footer>
+</body>
+</html>
